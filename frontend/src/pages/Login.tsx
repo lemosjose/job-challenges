@@ -1,7 +1,6 @@
 import { LoginForm } from "@/components/login-form";
 
-import { useSearchParams } from "react-router";
-
+import { useSearchParams } from "react-router-dom";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
 

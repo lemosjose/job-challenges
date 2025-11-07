@@ -1,20 +1,19 @@
-import { useNavigate } from "react-router";
-import BreadcrumbMenu from "@/components/breadcrumb-custom";
+import { useNavigate } from "react-router-dom";
+import HeaderBar from "@/components/headerBar";
 import { Button } from "@/components/ui/button";
+import CarouselSize from "@/components/carousel";
 
 const Landing = () => {
   const navigate = useNavigate();
   return (
     <div className="bg-muted flex min-h-svh flex-col">
       
- 
       <header className="flex w-full justify-center p-6 md:p-10 ">
-        <BreadcrumbMenu />
+        <HeaderBar />
       </header>
 
-      <main className="flex flex-1 flex-col items-center justify-center p-6 text-center md:p-10">
+      <main className="flex flex-1 flex-col items-center justify-center p-6 text-center md:p-10 animate-in fade-in-0 slide-in-from-top-5 duration-700 ease-ou">
         
-
         <div className="w-full max-w-4xl space-y-6">
           <h1 className="text-3xl font-bold">
             Conheça o seu Novo Companheiro Virtual
@@ -41,7 +40,7 @@ const Landing = () => {
         </div>
 
         <div>
-          
+          <CarouselSize />
         </div>
 
         <div className="mt-12">

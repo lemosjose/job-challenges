@@ -2,9 +2,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-
 import type { UserUpdateCardProps } from "@/types/componentInterfaces"
-
 
 export default function UserUpdateCard(props: UserUpdateCardProps){
     return (
@@ -34,5 +32,5 @@ export default function UserUpdateCard(props: UserUpdateCardProps){
                 </Button>
             </CardFooter>
         </Card>
-  )
-}
+  );
+};

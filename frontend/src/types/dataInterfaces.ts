@@ -19,16 +19,16 @@ export interface userProfile {
 }
 
 export interface messageData { 
-    content: string
-    chatId: string | null
+    content: string;
+    chatId: string | null;
 }
 
 export interface updateUserName { 
-    name: string, 
+    name: string;
 }
 
 export interface updateUserEmail { 
-    email: string,
+    email: string;
 }
 
 export interface ChatInfo {
@@ -48,7 +48,7 @@ export interface GetMessagesResponse {
 
 export interface PostMessageResponse { 
     aiContent: string; 
-    chatId: string | null
+    chatId: string | null;
 }
 
 export interface Chat { 

@@ -15,13 +15,11 @@ enum MessageRole {
 }
 
 model User { 
-//i wanted to keep track of something like ObjectId or _id, on mongodb atlas and similar
-//
     id String @id @default(uuid()) @db.Uuid
     name String 
     email String @unique
     password String 
-    // keep track of put requests
+
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 
@@ -34,7 +32,6 @@ model Message{
     createdAt DateTime @default(now())
     chatId    String      @db.Uuid
 
-    // keep track of who sent it 
     role MessageRole
 
     chat      Chat        @relation(fields: [chatId], references: [id], onDelete: Cascade)
@@ -44,7 +41,7 @@ model Message{
 
 model Chat {
   id        String   @id @default(uuid()) @db.Uuid
-  title     String?  // optional title for the chat
+  title     String?  
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   userId    String   @db.Uuid

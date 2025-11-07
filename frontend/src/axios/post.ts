@@ -35,36 +35,34 @@ export const registerUser = async (userData: userData): Promise<void> => {
 
 export const postMessage = async(messageData: messageData): Promise<PostMessageResponse> => { 
     try{ 
-
         const token = localStorage.getItem("authToken");
 
         if(!token){
             throw Error("Não autenticado! Faça login")
-        }
+        };
 
         const response = await axiosInstance.post('/message', messageData, 
         { 
-            headers: { 
-                Authorization: `Bearer ${token}`
-            }
-        }
-    )
+                headers: { 
+                    Authorization: `Bearer ${token}`
+                }
+        });
 
         return response.data
     } catch(error){ 
         if(isAxiosError(error)){ 
             if(error.response){
                 let apiErrorMessage = error.response.data?.message || "Ocorreu um erro na conexão com a API";
-                console.error('Erro da API:', error.response.data)
-                throw new Error(apiErrorMessage)
+                console.error('Erro da API:', error.response.data);
+                throw new Error(apiErrorMessage);
             }
 
             console.error("Não foi possível obter resposta da API: ", error.message); 
-            throw new Error("não conseguimos enviar sua mensagem")
+            throw new Error("não conseguimos enviar sua mensagem");
         }
 
         console.error("Erro desconhecido", error); 
-        throw new Error("Desconhecido")
+        throw new Error("Desconhecido");
     }
 }
 
@@ -74,15 +72,12 @@ export const createChat = async (payload: { title?: string | null }): Promise<Ch
     if (!token) {
       throw new Error("Faça login! Não autorizado");
     }
-
-    // Envia o payload (pode ser {} ou { title: "..." })
     const response = await axiosInstance.post('/chat', payload, {
       headers: {
         Authorization: `Bearer ${token}`
       }
     });
-
-    // Retorna o objeto do novo chat criado
+    
     return response.data;
 
   } catch (error) {

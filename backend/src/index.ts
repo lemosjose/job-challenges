@@ -2,21 +2,14 @@ import { fastify } from 'fastify';
 import cors from "@fastify/cors";
 import fastifyJwt from '@fastify/jwt';
 import fastifyEnv from "@fastify/env";
-
-import { getMyUser, registerUser, updateMyName, updateMyEmail } from './controllers/userController.js';
-import { authenticate, loginUser } from './controllers/authController.js';
-import { getMessages, sendMessage } from './controllers/messageController.js';
-
-
-import type { GetMessagesRoute, MessageRoute } from './types/message.types.js';
-import { createChat, getChats } from './controllers/chatController.js';
-import type { createChatRoute } from './types/chat.types.js';
+import { authenticate } from './middleware/auth.middleware.js';
+import { chatRoutes } from './routes/chat.js';
+import { messageRoutes } from './routes/messages.js';
+import { userRoutes } from './routes/user.js';
 
 const server = fastify({
   logger: true
 }); 
-
-
 
 await server.register(fastifyEnv, {
   dotenv: true,
@@ -35,13 +28,11 @@ await server.register(fastifyEnv, {
   }
 });
 
-//jwt_secret cannot be other thing than a string, type assertion
 const JWT_SECRET: string = process.env.JWT_SECRET!;
 
-//change that in prod, do NOT allow any origin and any method.
+//change that in prod.
 await server.register(cors, {
   origin: ["*"], 
-  //sincei it's still in development, some methods can lay around here for now while testing
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'UPDATE'],
   credentials: true, 
   allowedHeaders: [ 'Content-Type', 'Authorization', 'Cache-Control']
@@ -52,43 +43,28 @@ await server.register(fastifyJwt, {
   secret: JWT_SECRET
 });
 
-
-// i am using a firewall so i mapped to the same port that was open to fastapi, but this is not a breaking change to make
+// i am using a firewall locally
+//  so i mapped to the same port that was open to fastapi
+//  but this is not a breaking change to make
 const start = async () => {
   try{ 
     await server.listen({ port : 8080, host: "0.0.0.0"});
     console.log("Server is up") 
   }catch (error){
     throw Error
-  }
+  };
 };
 
 server.get("/", async () => {
   return { ping: "pong"}
-})
+});
 
 server.get("/testJwt", { preHandler: [ authenticate ]}, async (request,reply) => {
   return reply.send(({ ping: "pong" }))
-})
+});
 
-//user
+server.register(userRoutes);
+server.register(messageRoutes); 
+server.register(chatRoutes); 
 
-server.post("/register", registerUser);
-
-server.post("/login", loginUser);
-
-server.get("/me", { preHandler: [authenticate]} ,getMyUser);
-
-server.patch("/me/updateName", { preHandler: [authenticate]}, updateMyName);
-
-server.patch("/me", { preHandler: [authenticate]}, updateMyEmail);
-
-server.post<MessageRoute>("/message", { preHandler: [authenticate]}, sendMessage);
-
-server.get<GetMessagesRoute>("/messages", {preHandler: [authenticate]}, getMessages);
-
-server.post<createChatRoute>("/chat", { preHandler: authenticate}, createChat);
-
-server.get("/chats", {preHandler: authenticate}, getChats)
-
-start()
+start();

@@ -6,36 +6,35 @@ import UserUpdateCard from "@/components/userCard";
 
 import { getUserData } from "@/axios/fetch"
 
-import BreadcrumbMenu from "@/components/breadcrumb-custom";
+import BreadcrumbMenu from "@/components/headerBar";
 import { patchUserName, patchUserEmail } from "@/axios/update";
 
 const UserView = () => {
 
-    const [name, setName] = useState<string>("")
-    const [ email, setEmail ] = useState<string>("")
+    const [name, setName] = useState<string>("");
+    const [ email, setEmail ] = useState<string>("");
 
-    const [currentName, setCurrentName] = useState<string>("")
-    const [currentEmail, setCurrentEmail] = useState<string>("")
+    const [currentName, setCurrentName] = useState<string>("");
+    const [currentEmail, setCurrentEmail] = useState<string>("");
 
     const handleSubmitName = async() => {
         try{ 
-            await patchUserName({name})
-            setCurrentName(name)
-            setName("")
+            await patchUserName({name});
+            setCurrentName(name);
+            setName("");
         } catch (error){
-            console.error("Erro ao atualizar seu usuário: ", error)
-        }
-    }
-
+            console.error("Erro ao atualizar seu usuário: ", error);
+        };
+    };
     const handleSubmitEmail = async() => {
         try {
-            await patchUserEmail({ email })
-            setCurrentEmail(email)
-            setEmail("")
+            await patchUserEmail({ email });
+            setCurrentEmail(email);
+            setEmail("");
         } catch (err) {
-            console.error('Error updating email:', err)
-        }
-    }
+            console.error('Error updating email:', err);
+        };
+    };
 
     useEffect(() => {
         const fetchUserData = async () => { 
@@ -45,12 +44,12 @@ const UserView = () => {
                 setCurrentName(data.name)
             } catch(error) {
                 console.error("Erro ao adquirir informações do seu usuário", error)
-            }
-        }
+            };
+        };
 
-        fetchUserData()
+        fetchUserData();
         
-    }, [])
+    }, []);
     return ( 
         <div className="bg-muted flex min-h-svh flex-col items-center justify-start p-6 md:p-10">
             <header className=" flex justify-center align-center w-full mb-8">

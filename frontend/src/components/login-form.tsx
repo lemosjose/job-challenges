@@ -9,15 +9,13 @@ import {
   FieldSeparator,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { useNavigate } from "react-router"
+import { useNavigate } from "react-router-dom"
 import { useState } from "react"
 import { loginUser } from "@/axios/axios"
-
 import { Alert, 
   AlertTitle,
   AlertDescription
  } from "./ui/alert"
-
 
  //i prefer to use <div> directly on the function, but this component comes directly from ui.shadcn so i decided to keep it as it is
 export function LoginForm({
@@ -27,48 +25,43 @@ export function LoginForm({
   const navigate = useNavigate();
 
   const [ email, setEmail ] = useState<string>(""); 
-
   const [ password, setPassword ] = useState<string>("");
 
   //pretty erroring
-
-  const [ error, setError] = useState<string>("")
+  const [ error, setError] = useState<string>("");
 
   const handleSubmit = async(e: React.FormEvent) => { 
       e.preventDefault();
   
-      setError("")
-      setEmail("")
-      setPassword("")
+      setError("");
   
       try{
-        const data = await loginUser({ email, password})
+        const data = await loginUser({ email, password});
 
-        console.log("Login bem sucedido", data.token)
+        console.log("Login bem sucedido", data.token);
 
-        navigate("/messages")
+        navigate("/messages");
   
         //clears everything
         setEmail("");
         setPassword("");
       } catch (err: any) { 
-        setError(err?.message ?? "Ocorreu um erro ao criar sua conta")
+        setError(err?.message ?? "Credenciais inválidas");
       }
   }
-
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card className="overflow-hidden p-0">
         <CardContent className="grid p-0 md:grid-cols-2">
-          {/* Pretty erroring */}
-          {error && (
-            <Alert variant="destructive" className="mb-4">
-              <AlertTitle>Erro</AlertTitle>
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
-          )}
+
           <form className="p-6 md:p-8" onSubmit={handleSubmit}>
+            {error && (
+              <Alert variant="destructive" className="mb-4">
+                <AlertTitle>Erro</AlertTitle>
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            )}
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
                 <h1 className="text-2xl font-bold">Bem vindo</h1>
@@ -80,7 +73,8 @@ export function LoginForm({
                 <FieldLabel htmlFor="email">Email/Usuário</FieldLabel>
                 <Input
                   id="email"
-                  type="email"
+                  //read the somment in signup-form on why this is 'text' type
+                  type="text"
                   placeholder="exemplo@gmail.com"
                   required
                   value={email}
@@ -117,5 +111,5 @@ export function LoginForm({
         Ao clicar para continuar, você concorda com nossas políticas de privacidade
       </FieldDescription>
     </div>
-  )
-}
+  );
+};

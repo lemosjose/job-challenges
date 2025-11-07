@@ -76,6 +76,12 @@ Register your user in the psql database
 | `email` | `string` | **Required**. Your email, used in register, gets you the jwt token and gives access to protected routes |
 | `password` | `string` | **Required**. Your  password used in `/register` |
 
+```http
+  POST /message
+```
+
+Sends a message into the 
+
 ### PATCH
 
 

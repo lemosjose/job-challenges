@@ -1,8 +1,5 @@
-import { useNavigate } from 'react-router';
-
+import { useNavigate } from 'react-router-dom';
 import { useEffect, type ReactNode } from 'react';
-
-
 
 const ProtectedRoute = ({ children }: { children: ReactNode }) => {
   const token = localStorage.getItem("authToken");

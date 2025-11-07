@@ -13,9 +13,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-
 import { useState } from "react"
-
 import { registerUser } from "@/axios/post"
 import { Alert, AlertTitle, AlertDescription } from "./ui/alert"
 
@@ -24,9 +22,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
 
   //also following the name from schema.prisma
   const [name, setName ] = useState<string>("")
-
   const [email, setEmail ] = useState("")
-
   const [password, setPassword ] = useState<string>("")
 
   //for some pretty feedback
@@ -44,14 +40,11 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
     setSuccess("")
 
     try{
-
       const payload = {name, email, password }
 
       await registerUser(payload)
 
-
       setSuccess("Conta Criada!")
-
       //clears everything
       setName("");
       setEmail("");
@@ -59,13 +52,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
 
       // there is more error handling through axios already
     } catch (err: any) { 
-      console.log("=== ERRO CAPTURADO ===");
-      console.log("Tipo:", typeof err);
-      console.log("Erro completo:", err);
-      console.log("err.message:", (err as any)?.message);
-      console.log("É instância de Error?", err instanceof Error);
-      console.log("===================");
-       setError(err?.message || "Ocorreu um erro ao criar sua conta");
+      setError(err?.message || "Ocorreu um erro ao criar sua conta");
     }
   }
 
@@ -107,7 +94,8 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
               <FieldLabel htmlFor="email">Email</FieldLabel>
               <Input
                 id="email"
-                type="email"
+                //html5 blocks the request if data is invalid, so not inserting "Email" so axios actually make the request and returns the error
+                type="text"
                 placeholder="exemplo: tabosa@gmail.com"
                 required
                 value={email}
@@ -141,5 +129,5 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         </form>
       </CardContent>
     </Card>
-  )
-}
+  );
+};

@@ -38,9 +38,7 @@ services:
 
     networks:
       - roboed
-
-    
-
+      
   psql: 
     container_name: postgresql-roboed
     image: postgres:15.3-alpine
@@ -58,7 +56,7 @@ services:
     volumes:
       - psql_data:/var/lib/postgresql/data
 
-    env_file: ./sample/sample.env
+    env_file: ./backend/sample.env
 
     command: postgres -c listen_addresses='*'
     logging:

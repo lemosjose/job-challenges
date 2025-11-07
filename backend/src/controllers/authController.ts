@@ -1,12 +1,8 @@
 import type { FastifyRequest, FastifyReply } from "fastify";
 import type { LoginBody, LoginReply, ErrorReply } from "../types/auth.types.js"
-
-import { loginSchema } from "../schemas/zod.js";
-
+import { loginSchema } from "../schemas/DTOs.js";
 import { prisma } from "../lib/prisma.js"
-
 import bcrypt from "bcrypt";
-
 import {z} from "zod"
 
 //using the identation and style from fastify's typescript docs
@@ -20,7 +16,6 @@ export const loginUser = async(
 ) => { 
     try{ 
         const loginData = loginSchema.parse(request.body);
-
         const user = await prisma.user.findUnique({
             where: { email: loginData.email }
         });
@@ -44,10 +39,9 @@ export const loginUser = async(
             {
                 expiresIn: '3d'
             }
-        )
+        );
 
         return reply.code(200).send({ token: token }); 
-
 
     }catch(error){
         if(error instanceof z.ZodError){ 
@@ -58,18 +52,5 @@ export const loginUser = async(
         return reply.code(500).send({ error: "Erro no servidor!" });
     };
 };
-
-//gatekeeper 
-export const authenticate = async ( 
-    request: FastifyRequest,
-    reply: FastifyReply
-) => { 
-    try { 
-        await request.jwtVerify(); 
-    } catch (error) { 
-        return reply.code(401).send({ error: "Não autorizado, faça login" });
-    }
-};
-
-//logout only in fthe front-end for now 
+//logout only in the front-end for now 
 

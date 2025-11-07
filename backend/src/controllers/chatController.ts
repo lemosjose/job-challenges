@@ -6,9 +6,7 @@ export const getChats = async (
     reply: FastifyReply
 ) => {
     try {
-        await request.jwtVerify();
         const userId = request.user.id;
-
         const chats = await prisma.chat.findMany({
             where: { userId },
             orderBy: { updatedAt: 'desc' },
@@ -27,7 +25,7 @@ export const getChats = async (
         
     } catch (error) {
         return reply.code(500).send({ error: "Erro no servidor" });
-    }
+    };
 };
 
 export const createChat = async (
@@ -36,15 +34,12 @@ export const createChat = async (
     }>,
     reply: FastifyReply
 ) => {
-    try {
-        await request.jwtVerify();
+    try {  
         const userId = request.user.id;
-
         // Conta quantos chats o usuário já tem para nomear automaticamente
         const chatCount = await prisma.chat.count({
             where: { userId }
         });
-
         const chat = await prisma.chat.create({
             data: {
                 userId,

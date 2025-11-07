@@ -6,11 +6,11 @@ export interface Chat {
     createdAt: Date;
     updatedAt: Date;
     userId: string;
-}
+};
 
 export interface createChatRoute { 
     Body: {
         title?: string; 
     }
     Reply: Chat | ErrorReply;
-}
+};
