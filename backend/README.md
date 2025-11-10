@@ -31,9 +31,7 @@ install project dependencies and run it locally
 ```bash
   pnpm install
   pnpm run build 
-  <! --  Just in case, but not totally necessary ! -->
   pnpm prisma generate 
-  <!-- -->
   pnpm prisma migrate deploy
   node dist/index.js
 ```

@@ -7,7 +7,7 @@
 First, configure an api key for gemini in backend/.env, follow the sample.env file for more configurations onpsql, afterwards, run: 
 
 ```bash
-git clone <repo_link>
+git clone https://github.com/lemosjose/job-challenges.git
 ```
 
 Then
@@ -54,7 +54,7 @@ You are also free to configure nginx locally if you want
 ### Docker
 Primeiro, configure uma chave de API para o Gemini em backend/.env, siga o arquivo sample.env para mais configurações sobre o PostgreSQL. Depois, execute:
 ```bash
-git clone <repo_link>
+git clone https://github.com/lemosjose/job-challenges.git
 ```
 Em seguida:
 ```

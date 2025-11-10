@@ -37,7 +37,7 @@ Use `pnpm install` and run `pnpm run build` if you want to export it for an **Ng
 
 ---
 
-## PT-BR
+## PT-BR (ai-translated)
 
 Front-End em React/Typescript + Vite utilizando componentes do **ui.shadcn**, pois são mais fáceis de organizar, reutilizar e manter uma aplicação modular.  
 O **modo escuro** é fornecido pelo ui.shadcn e deve seguir as configurações do seu sistema.
